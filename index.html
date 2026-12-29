@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bite Hub | VIIT Campus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- STUDENT LOGIN -->
+<section id="loginPage" class="login-page">
+  <div class="login-box">
+    <div class="logo">🍴</div>
+    <p class="college">VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY</p>
+    <h1>BITE <span>HUB</span></h1>
+    <h3>Eat Smart. Study Smart.</h3>
+    <p>Welcome to your VIIT campus food ordering platform.</p>
+
+    <form id="loginForm">
+      <input id="name" placeholder="Enter your full name" required>
+      <input id="pin" placeholder="Enter college PIN" inputmode="numeric" required>
+      <input id="phone" placeholder="Enter 10-digit phone number"
+             type="tel" inputmode="numeric" required>
+      <p id="loginError" class="error"></p>
+      <button class="main-btn">Enter Bite Hub →</button>
+    </form>
+    <small>VIIT Campus | Visakhapatnam</small>
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="mainPage" class="hidden">
+
+<header>
+  <div class="brand">
+    <span>🍴</span>
+    <div>
+      <h2>BITE <span>HUB</span></h2>
+      <small>VIIT CAMPUS FOOD ORDERING</small>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span id="welcome"></span>
+    <button onclick="showCart()">🛒 Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<div class="college-banner">
+  <p>VIGNAN'S INSTITUTE OF INFORMATION TECHNOLOGY (AUTONOMOUS)</p>
+  <h1>Eat Smart. <span>Study Smart.</span></h1>
+  <p>Your campus. Your canteens. Your favourite food.</p>
+  <a href="#canteens">Explore Canteens ↓</a>
+</div>
+
+<main>
+
+<section id="canteens">
+  <div class="heading">
+    <p>YOUR CAMPUS FOOD DESTINATION</p>
+    <h2>Explore Our Canteens</h2>
+  </div>
+
+  <div class="canteen-grid">
+    <div class="canteen" onclick="openCanteen('stationery')">
+      <div class="canteen-icon">📚</div>
+      <small>CANTEEN 01</small>
+      <h3>Stationery and Xerox</h3>
+      <p>Books, notebooks, pens, printouts and snacks.</p>
+      <button>Explore Menu →</button>
+    </div>
+
+    <div class="canteen" onclick="openCanteen('meals')">
+      <div class="canteen-icon">🥤</div>
+      <small>CANTEEN 02</small>
+      <h3>Meals and Shakes</h3>
+      <p>Delicious meals, fried rice, noodles and shakes.</p>
+      <button>Explore Menu →</button>
+    </div>
+
+    <div class="canteen" onclick="openCanteen('biryani')">
+      <div class="canteen-icon">🍛</div>
+      <small>CANTEEN 03</small>
+      <h3>Biryani Point</h3>
+      <p>Enjoy your favourite biryani varieties.</p>
+      <button>Explore Menu →</button>
+    </div>
+  </div>
+</section>
+
+<section id="menuSection" class="menu-section hidden">
+  <div class="heading">
+    <p>FRESHLY SELECTED FOR YOU</p>
+    <h2 id="menuTitle">Our Menu</h2>
+    <button class="back-btn" onclick="backToCanteens()">← All Canteens</button>
+  </div>
+  <div id="menuGrid" class="menu-grid"></div>
+</section>
+
+<section id="cartSection">
+  <div class="heading">
+    <p>YOUR ORDER</p>
+    <h2>Shopping Cart 🛒</h2>
+  </div>
+
+  <div class="cart-layout">
+    <div id="cartItems">
+      <p class="empty">Your cart is empty. Explore a canteen to add items!</p>
+    </div>
+
+    <div class="bill">
+      <h3>Order Summary</h3>
+      <p>Items total <b id="subtotal">₹0</b></p>
+      <p>Delivery fee <b>₹0</b></p>
+      <hr>
+      <h3>Total <b id="total">₹0</b></h3>
+      <button id="checkout" onclick="checkout()" disabled>
+        Proceed to Payment →
+      </button>
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🍴 BITE HUB</h2>
+  <p>Vignan's Institute of Information Technology (Autonomous)</p>
+  <p>Beside VSEZ, Duvvada, Visakhapatnam, Andhra Pradesh - 530049</p>
+  <h3>Eat Smart. Study Smart.</h3>
+  <small>Student Project Prototype | VIIT</small>
+</footer>
+
+</div>
+
+<!-- PAYMENT MODAL -->
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal('paymentModal')">×</button>
+    <h2>UPI Payment</h2>
+    <p>Scan the QR code using your UPI application.</p>
+    <h1 id="payAmount">₹0</h1>
+    <img id="qrImage" alt="UPI payment QR code">
+    <p>UPI ID: <b id="upiText"></b></p>
+    <p class="warning">
+      Demo only: payment is not verified automatically.
+      Use the button below only to simulate confirmation.
+    </p>
+    <button class="main-btn" onclick="confirmOrder()">
+      I Have Paid ✓
+    </button>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div id="successModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="success">✓</div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Your Bite Hub order token:</p>
+    <h1 id="token"></h1>
+    <div id="orderDetails"></div>
+    <button class="main-btn" onclick="finishOrder()">Continue</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
